@@ -261,11 +261,10 @@
 
 <div id="tab-chat" class="tab-content active">
     <div class="toggles-area">
-        <div class="toggle-item"><label class="switch"><input type="checkbox" id="coderMode" checked><span class="slider"></span></label> <span data-i18n="coder_mode">Coder Mode</span></div>
-        <div class="toggle-item"><label class="switch"><input type="checkbox" id="kbToggle"><span class="slider"></span></label> <span data-i18n="kb_rag">KB (RAG)</span></div>
-        <div class="toggle-item"><label class="switch"><input type="checkbox" id="unlimitedToken"><span class="slider"></span></label> <span data-i18n="unlimited">Unlimited</span></div>
-        <div class="toggle-item"><label class="switch"><input type="checkbox" id="webSearch"><span class="slider"></span></label> <span data-i18n="web">Web</span></div>
-        <div class="toggle-item"><label class="switch"><input type="checkbox" id="thinkMode"><span class="slider"></span></label> <span data-i18n="think">Think</span></div>
+        <div class="toggle-item"><label class="switch"><input type="checkbox" id="kbToggle" onchange="saveChatOptions()"><span class="slider"></span></label> <span data-i18n="kb_rag">Knowledge Base (RAG)</span></div>
+        <div class="toggle-item"><label class="switch"><input type="checkbox" id="unlimitedToken" onchange="saveChatOptions()"><span class="slider"></span></label> <span data-i18n="unlimited">Unlimited Token</span></div>
+        <div class="toggle-item"><label class="switch"><input type="checkbox" id="webSearch" onchange="saveChatOptions()"><span class="slider"></span></label> <span data-i18n="web">Web Search</span></div>
+        <div class="toggle-item"><label class="switch"><input type="checkbox" id="archiveSearch" onchange="saveChatOptions()"><span class="slider"></span></label> <span data-i18n="archive_search">Archive Search</span></div>
         <div class="toggle-item"><label class="switch"><input type="checkbox" id="autoCompleteToggle" onchange="handleAutoCompleteToggle(this)"><span class="slider"></span></label> <span data-i18n="auto_complete">Auto-Complete</span></div>
     </div>
 
@@ -331,21 +330,57 @@
 </div>
 
 <script>
-    const getApiBase = () => (typeof API_BASE !== 'undefined' ? API_BASE : "http://127.0.0.1:5000");
-
+    const vscodeApi = acquireVsCodeApi();
     const vscode = {
-        postMessage: function(msg) {
-            if (window.cefQuery) {
-                window.cefQuery({
-                    request: JSON.stringify(msg),
-                    onSuccess: function(response) {},
-                    onFailure: function(err, msg) { console.error(msg); }
-                });
-            } else if (window.vscodeAPI) {
-                window.vscodeAPI.postMessage(msg);
-            }
+        postMessage(message) {
+            vscodeApi.postMessage(message);
         }
     };
+
+    let requestCounter = 0;
+    const pendingApiRequests = new Map();
+    const pendingApiStreams = new Map();
+
+    function createRequestId(prefix) {
+        requestCounter += 1;
+        return prefix + '-' + requestCounter;
+    }
+
+    function apiRequest(apiPath, options = {}) {
+        const requestId = createRequestId('request');
+        return new Promise((resolve, reject) => {
+            pendingApiRequests.set(requestId, { resolve, reject });
+            vscode.postMessage({
+                type: 'apiRequest',
+                requestId,
+                path: apiPath,
+                method: options.method || 'GET',
+                body: options.body
+            });
+        });
+    }
+
+    function apiStream(apiPath, fields, onChunk, contentType = 'form') {
+        const streamId = createRequestId('stream');
+        let resolvePromise;
+        let rejectPromise;
+        const promise = new Promise((resolve, reject) => {
+            resolvePromise = resolve;
+            rejectPromise = reject;
+        });
+        pendingApiStreams.set(streamId, { onChunk, resolve: resolvePromise, reject: rejectPromise });
+        vscode.postMessage({ type: 'apiStream', streamId, path: apiPath, fields, contentType });
+        return {
+            promise,
+            abort: () => vscode.postMessage({ type: 'apiCancelStream', streamId })
+        };
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[character]));
+    }
 
     function t(key) {
         const lang = document.getElementById('uiLangSelect').value || 'en';
@@ -378,7 +413,16 @@
         vscode.postMessage({ type: 'changeExtLang', lang: lang });
     }
 
-    setTimeout(translateUI, 100);
+    const languageSelect = document.getElementById('uiLangSelect');
+    if (typeof EXTENSION_LANGUAGE === 'string' && window.i18nData?.[EXTENSION_LANGUAGE]) {
+        languageSelect.value = EXTENSION_LANGUAGE;
+    }
+    document.getElementById('autoCompleteToggle').checked =
+        typeof AUTO_COMPLETE_ENABLED === 'boolean' ? AUTO_COMPLETE_ENABLED : false;
+    setTimeout(() => {
+        translateUI();
+        loadChatOptions();
+    }, 0);
 
     function switchTab(tabId, ev) {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -396,12 +440,48 @@
     let pendingContextResolve = null;
     window.addEventListener('message', event => {
         const message = event.data;
+        if (message.type === 'apiResponse') {
+            const pending = pendingApiRequests.get(message.requestId);
+            if (pending) {
+                pendingApiRequests.delete(message.requestId);
+                if (message.ok) {
+                    pending.resolve({ ok: true, status: message.status, data: message.data });
+                } else {
+                    pending.reject(new Error(message.error || 'GPU-Heater API request failed.'));
+                }
+            }
+            return;
+        }
+        if (message.type === 'apiStreamChunk') {
+            const pending = pendingApiStreams.get(message.streamId);
+            if (pending) pending.onChunk?.(message.chunk || '');
+            return;
+        }
+        if (message.type === 'apiStreamDone') {
+            const pending = pendingApiStreams.get(message.streamId);
+            if (pending) {
+                pendingApiStreams.delete(message.streamId);
+                pending.resolve();
+            }
+            return;
+        }
+        if (message.type === 'apiStreamError') {
+            const pending = pendingApiStreams.get(message.streamId);
+            if (pending) {
+                pendingApiStreams.delete(message.streamId);
+                const error = new Error(message.error || 'GPU-Heater stream failed.');
+                if (message.aborted) error.name = 'AbortError';
+                pending.reject(error);
+            }
+            return;
+        }
         if (message.type === 'chatContextResponse' && pendingContextResolve) {
             pendingContextResolve({
                 workspacePath: message.workspacePath,
                 activeFile: message.activeFile,
                 activeFileName: message.activeFileName,
-                activeFileContent: message.activeFileContent
+                activeFileContent: message.activeFileContent,
+                workspaceContext: message.workspaceContext || ''
             });
             pendingContextResolve = null;
         }
@@ -416,15 +496,62 @@
         }
     });
 
-    function getVSCodeContext() {
+    function getVSCodeContext(scope = 'auto') {
         return new Promise((resolve) => {
-            const timer = setTimeout(() => resolve({workspacePath: "", activeFile: "", activeFileName: "", activeFileContent: ""}), 3000);
+            const timer = setTimeout(() => {
+                pendingContextResolve = null;
+                resolve({
+                    workspacePath: '', activeFile: '', activeFileName: '',
+                    activeFileContent: '', workspaceContext: ''
+                });
+            }, 10000);
             pendingContextResolve = (data) => {
                 clearTimeout(timer);
                 resolve(data);
             };
-            vscode.postMessage({ type: 'getChatContext' });
+            vscode.postMessage({ type: 'getChatContext', scope });
         });
+    }
+
+    function currentChatOptions() {
+        return {
+            webSearch: document.getElementById('webSearch').checked,
+            archiveSearch: document.getElementById('archiveSearch').checked,
+            useKnowledgeBase: document.getElementById('kbToggle').checked,
+            unlimitedToken: document.getElementById('unlimitedToken').checked
+        };
+    }
+
+    async function loadChatOptions() {
+        try {
+            const response = await apiRequest('/api/chat-options');
+            const options = response.data || {};
+            const bindings = {
+                webSearch: 'webSearch',
+                archiveSearch: 'archiveSearch',
+                useKnowledgeBase: 'kbToggle',
+                unlimitedToken: 'unlimitedToken'
+            };
+            Object.entries(bindings).forEach(([key, elementId]) => {
+                const element = document.getElementById(elementId);
+                if (element && typeof options[key] === 'boolean') {
+                    element.checked = options[key];
+                }
+            });
+        } catch (error) {
+            console.warn('Could not load GPU-Heater chat options:', error);
+        }
+    }
+
+    async function saveChatOptions() {
+        try {
+            await apiRequest('/api/chat-options', {
+                method: 'POST',
+                body: currentChatOptions()
+            });
+        } catch (error) {
+            console.warn('Could not save GPU-Heater chat options:', error);
+        }
     }
 
     let currentAbortController = null;
@@ -441,27 +568,36 @@
     async function sendMessage() {
         const input = document.getElementById('promptInput');
         const text = input.value.trim();
-        if (!text) return;
+        if (!text || isGenerating) return;
 
-        const isCoderMode = document.getElementById('coderMode').checked;
-        const isKbEnabled = document.getElementById('kbToggle').checked;
-        const isUnlimited = document.getElementById('unlimitedToken').checked;
-        const isWebSearch = document.getElementById('webSearch').checked;
-        const isThinkMode = document.getElementById('thinkMode').checked;
         const selectedScope = document.getElementById('chatScope').value;
         const chatHistory = document.getElementById('chatHistory');
-
-        const contextData = await getVSCodeContext();
+        const contextData = await getVSCodeContext(selectedScope);
 
         if (contextData.workspacePath && selectedScope !== 'none') {
             try {
-                await fetch(getApiBase() + '/api/coder/create', {
+                await apiRequest('/api/coder/create', {
                     method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({ path: contextData.workspacePath })
+                    body: { path: contextData.workspacePath }
                 });
-            } catch(e) {}
+            } catch (error) {
+                console.warn('Could not set the active GPU-Heater workspace:', error);
+            }
         }
+
+        const contextParts = [];
+        if (contextData.activeFile && contextData.activeFileContent) {
+            contextParts.push(
+                `[VS Code active file: ${contextData.activeFile}]\n` +
+                '```text\n' + contextData.activeFileContent + '\n```'
+            );
+        }
+        if (contextData.workspaceContext) {
+            contextParts.push('[VS Code workspace context]\n' + contextData.workspaceContext);
+        }
+        const requestPrompt = contextParts.length
+            ? `${text}\n\n---\nIDE context (provided by the VS Code extension):\n${contextParts.join('\n\n')}`
+            : text;
 
         const userDiv = document.createElement('div');
         userDiv.className = 'message user-msg';
@@ -480,108 +616,120 @@
         document.getElementById('sendBtn').style.display = 'none';
         document.getElementById('cancelBtn').style.display = 'flex';
 
-        const formData = new FormData();
-        formData.append("prompt", text);
-        formData.append("action", "analyze");
-        formData.append("coderMode", isCoderMode);
-        formData.append("useKnowledgeBase", isKbEnabled);
-        formData.append("unlimitedToken", isUnlimited);
-        formData.append("webSearch", isWebSearch);
-        formData.append("thinking", isThinkMode);
-        formData.append("contextScope", selectedScope);
+        const options = currentChatOptions();
+        const fields = {
+            prompt: requestPrompt,
+            action: 'analyze',
+            webSearch: String(options.webSearch),
+            archiveSearch: String(options.archiveSearch),
+            useKnowledgeBase: String(options.useKnowledgeBase),
+            unlimitedToken: String(options.unlimitedToken)
+        };
+        if (currentChatId) fields.chatId = String(currentChatId);
 
-        if (selectedScope === 'auto' || selectedScope === 'workspace') {
-            formData.append("workspacePath", contextData.workspacePath || "");
-        }
-        if (selectedScope === 'auto' || selectedScope === 'file') {
-            formData.append("activeFile", contextData.activeFile || "");
-            formData.append("activeFileContent", contextData.activeFileContent || "");
-        }
+        let fullText = '';
+        let buffer = '';
+        const stream = apiStream('/api/generate_stream', fields, chunk => {
+            buffer += chunk;
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || '';
 
-        if (currentChatId) formData.append("chatId", currentChatId);
+            for (let line of lines) {
+                line = line.trim();
+                if (line.startsWith('data: ')) {
+                    const dataStr = line.substring(6).trim();
+                    if (dataStr === '[DONE]' || !dataStr) continue;
+                    try {
+                        const data = JSON.parse(dataStr);
+                        if (data.chat_id) currentChatId = data.chat_id;
+                        if (data.chunk) {
+                            fullText += data.chunk;
+                            const renderText = fullText
+                                .replace(/<think>[\s\S]*?<\/think>/g, '')
+                                .replace(/<think>[\s\S]*/g, '');
+                            botDiv.innerHTML = window.marked
+                                ? marked.parse(renderText)
+                                : escapeHtml(renderText);
+                        }
+                        if (data.status && !data.chunk && !fullText) {
+                            botDiv.textContent = data.status;
+                        }
+                    } catch (error) {
 
-        currentAbortController = new AbortController();
-        let fullText = "";
-
-        try {
-            const res = await fetch(getApiBase() + '/api/generate_stream', { method: 'POST', body: formData, signal: currentAbortController.signal });
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder("utf-8");
-            let buffer = "";
-            botDiv.innerHTML = "";
-
-            while (true) {
-                const { value, done } = await reader.read();
-                if (done) break;
-                buffer += decoder.decode(value, { stream: true });
-                const lines = buffer.split(/\r?\n/);
-                buffer = lines.pop();
-
-                for (let line of lines) {
-                    line = line.trim();
-                    if (line.startsWith('data: ')) {
-                        const dataStr = line.substring(6).trim();
-                        if (dataStr === '[DONE]') continue;
-                        if (!dataStr) continue;
-                        try {
-                            const data = JSON.parse(dataStr);
-                            if (data.chat_id) currentChatId = data.chat_id;
-                            if (data.chunk) {
-                                fullText += data.chunk;
-                                let renderText = fullText.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/<think>[\s\S]*/g, '');
-                                if (window.marked) {
-                                    botDiv.innerHTML = marked.parse(renderText);
-                                } else {
-                                    botDiv.textContent = renderText;
-                                }
-                            }
-                        } catch(e) {}
                     }
                 }
-                chatHistory.scrollTop = chatHistory.scrollHeight;
             }
-        } catch(err) {
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        });
+
+        currentAbortController = { abort: stream.abort };
+        try {
+            await stream.promise;
+            if (buffer.trim().startsWith('data: ')) {
+                const finalData = buffer.trim().substring(6).trim();
+                if (finalData && finalData !== '[DONE]') {
+                    try {
+                        const data = JSON.parse(finalData);
+                        if (data.chunk) {
+                            fullText += data.chunk;
+                            botDiv.innerHTML = window.marked ? marked.parse(fullText) : escapeHtml(fullText);
+                        }
+                    } catch (error) {}
+                }
+            }
+            if (!fullText.trim() && !botDiv.textContent.trim()) {
+                botDiv.textContent = t('err_occurred');
+            }
+        } catch (err) {
             if (err.name === 'AbortError') {
-                fullText += "\n\n" + t('process_stopped');
-                botDiv.innerHTML = window.marked ? marked.parse(fullText) : fullText;
+                fullText += '\n\n' + t('process_stopped');
+                botDiv.innerHTML = window.marked ? marked.parse(fullText) : escapeHtml(fullText);
             } else {
-                botDiv.innerHTML = "<span style='color:red;'>" + t('err_conn_unreachable') + "</span>";
+                botDiv.textContent = t('err_conn_unreachable') + ' ' + err.message;
             }
         } finally {
+            currentAbortController = null;
             isGenerating = false;
             document.getElementById('sendBtn').style.display = 'flex';
             document.getElementById('cancelBtn').style.display = 'none';
         }
     }
 
-    function cancelStream() { if (currentAbortController) currentAbortController.abort(); }
+    function cancelStream() {
+        if (currentAbortController) currentAbortController.abort();
+    }
 
     async function inspectWorkspace() {
-        const contextData = await getVSCodeContext();
+        const contextData = await getVSCodeContext('none');
         const path = contextData.workspacePath;
         const logDiv = document.getElementById('projectLog');
         if (!path) {
             logDiv.innerHTML = "<span style='color:red;'><i class='codicon codicon-warning'></i> " + t('err_open_folder') + "</span>";
             return;
         }
+
         logDiv.innerHTML = "<i class='codicon codicon-loading codicon-spin'></i> " + t('status_scanning');
         try {
-            const res = await fetch(getApiBase() + '/api/coder/inspect', {
+            const response = await apiRequest('/api/coder/inspect', {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ path: path })
+                body: { path }
             });
-            const data = await res.json();
+            const data = response.data || {};
             if (data.success) {
-                logDiv.innerHTML = "<span style='color:var(--accent);'><i class='codicon codicon-check'></i> " + t('scan_success') + "</span><br><br><pre style='font-size:11px; white-space:pre-wrap;'>" + data.data + "</pre>";
+                logDiv.innerHTML = "<span style='color:var(--accent);'><i class='codicon codicon-check'></i> " +
+                    t('scan_success') + "</span><br><br><pre style='font-size:11px; white-space:pre-wrap;'>" +
+                    escapeHtml(data.data || '') + "</pre>";
             } else {
-                logDiv.innerHTML = "<span style='color:red;'><i class='codicon codicon-error'></i> " + data.error + "</span>";
+                logDiv.innerHTML = "<span style='color:red;'><i class='codicon codicon-error'></i> " +
+                    escapeHtml(data.error || t('err_occurred')) + "</span>";
             }
-        } catch(e) { logDiv.innerHTML = "<i class='codicon codicon-plug'></i> " + t('err_conn_unreachable'); }
+        } catch (error) {
+            logDiv.textContent = t('err_conn_unreachable') + ' ' + error.message;
+        }
     }
 
     async function scaffoldProject() {
-        const contextData = await getVSCodeContext();
+        const contextData = await getVSCodeContext('none');
         const path = contextData.workspacePath;
         const isKbEnabled = document.getElementById('kbToggle').checked;
         const logDiv = document.getElementById('projectLog');
@@ -590,52 +738,57 @@
             return;
         }
 
-        await fetch(getApiBase() + '/api/coder/create', {
-            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ path: path })
-        });
-
-        const prompt = document.getElementById('scaffoldPrompt').value;
-        const framework = document.getElementById('scaffoldFramework').value;
-        if(!prompt || !framework) return;
-
-        logDiv.innerHTML = "<b><i class='codicon codicon-gear'></i> " + t('project_gen_start') + "</b><br><br>";
+        const prompt = document.getElementById('scaffoldPrompt').value.trim();
+        const framework = document.getElementById('scaffoldFramework').value.trim();
+        if (!prompt || !framework) return;
 
         try {
-            const res = await fetch(getApiBase() + '/api/coder/scaffold_stream', {
-                method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ prompt, framework, use_knowledge_base: isKbEnabled })
+            await apiRequest('/api/coder/create', {
+                method: 'POST',
+                body: { path }
             });
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder("utf-8");
-            let buffer = "";
+        } catch (error) {
+            logDiv.textContent = t('err_conn_unreachable') + ' ' + error.message;
+            return;
+        }
 
-            while (true) {
-                const { value, done } = await reader.read();
-                if (done) break;
-                buffer += decoder.decode(value, { stream: true });
-                const lines = buffer.split(/\r?\n/);
-                buffer = lines.pop();
+        logDiv.innerHTML = "<b><i class='codicon codicon-gear'></i> " + t('project_gen_start') + "</b><br><br>";
+        let buffer = '';
+        const stream = apiStream('/api/coder/scaffold_stream', {
+            prompt,
+            framework,
+            use_knowledge_base: isKbEnabled
+        }, chunk => {
+            buffer += chunk;
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || '';
 
-                for (let line of lines) {
-                    line = line.trim();
-                    if (line.startsWith('data: ')) {
-                        const dataStr = line.substring(6).trim();
-                        if (dataStr === '[DONE]') continue;
-                        if (!dataStr) continue;
-                        try {
-                            const data = JSON.parse(dataStr);
-                            if (data.status) {
-                                logDiv.innerHTML += '<div style="color:var(--accent); margin-bottom:4px;"><i class="codicon codicon-chevron-right"></i> ' + data.status + '</div>';
-                                logDiv.scrollTop = logDiv.scrollHeight;
-                            }
-                        } catch(e) {}
+            for (const rawLine of lines) {
+                const line = rawLine.trim();
+                if (!line.startsWith('data: ')) continue;
+                const dataStr = line.substring(6).trim();
+                if (!dataStr || dataStr === '[DONE]') continue;
+                try {
+                    const data = JSON.parse(dataStr);
+                    if (data.status) {
+                        logDiv.innerHTML += '<div style="color:var(--accent); margin-bottom:4px;"><i class="codicon codicon-chevron-right"></i> ' +
+                            escapeHtml(data.status) + '</div>';
+                        logDiv.scrollTop = logDiv.scrollHeight;
                     }
-                }
+                } catch (error) {}
             }
-        } catch(e) { logDiv.innerHTML += "<br><span style='color:red;'><i class='codicon codicon-error'></i> " + t('err_occurred') + "</span>"; }
+        }, 'json');
+
+        try {
+            await stream.promise;
+        } catch (error) {
+            logDiv.innerHTML += "<br><span style='color:red;'><i class='codicon codicon-error'></i> " +
+                escapeHtml(error.message || t('err_occurred')) + "</span>";
+        }
     }
 
     async function loadGitStatus() {
-        const contextData = await getVSCodeContext();
+        const contextData = await getVSCodeContext('none');
         const path = contextData.workspacePath;
         const listDiv = document.getElementById('gitList');
         if (!path) {
@@ -643,55 +796,75 @@
             return;
         }
 
-        await fetch(getApiBase() + '/api/coder/create', {
-            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ path: path })
-        });
-
         listDiv.innerHTML = "<i class='codicon codicon-loading codicon-spin'></i> " + t('status_fetching_git');
         try {
-            const res = await fetch(getApiBase() + '/api/coder/git/status');
-            const data = await res.json();
+            await apiRequest('/api/coder/create', {
+                method: 'POST',
+                body: { path }
+            });
+            const response = await apiRequest('/api/coder/git/status');
+            const data = response.data || {};
 
             if (data.success) {
                 if (data.changes && data.changes.length > 0) {
                     let html = "";
-                    data.changes.forEach(c => {
-                        html += '<div class="git-item"><span class="git-status-code">' + c.status + '</span> <span>' + c.file + '</span></div>';
+                    data.changes.forEach(change => {
+                        html += '<div class="git-item"><span class="git-status-code">' +
+                            escapeHtml(change.status) + '</span> <span>' +
+                            escapeHtml(change.file) + '</span></div>';
                     });
                     listDiv.innerHTML = html;
                 } else {
                     listDiv.innerHTML = "<i class='codicon codicon-check'></i> " + t('git_clean');
                 }
             } else {
-                listDiv.innerHTML = "<span style='color:red;'><i class='codicon codicon-error'></i> " + data.error + "</span>";
+                listDiv.innerHTML = "<span style='color:red;'><i class='codicon codicon-error'></i> " +
+                    escapeHtml(data.error || t('err_fetch_git')) + "</span>";
             }
-        } catch(e) { listDiv.innerHTML = "<i class='codicon codicon-plug'></i> " + t('err_fetch_git'); }
+        } catch (error) {
+            listDiv.textContent = t('err_fetch_git') + ' ' + error.message;
+        }
     }
 
     async function commitChanges() {
-        const contextData = await getVSCodeContext();
+        const contextData = await getVSCodeContext('none');
         const path = contextData.workspacePath;
-        if (!path) return;
+        if (!path) {
+            document.getElementById('gitList').textContent = t('err_no_open_folder');
+            return;
+        }
 
-        const msg = document.getElementById('commitMsg').value;
-        if (!msg) { alert(t('err_empty_commit')); return; }
+        const message = document.getElementById('commitMsg').value.trim();
+        if (!message) {
+            alert(t('err_empty_commit'));
+            return;
+        }
 
-        document.getElementById('gitList').innerHTML = "<i class='codicon codicon-loading codicon-spin'></i> " + t('status_committing');
+        const listDiv = document.getElementById('gitList');
+        listDiv.innerHTML = "<i class='codicon codicon-loading codicon-spin'></i> " + t('status_committing');
         try {
-            const res = await fetch(getApiBase() + '/api/coder/git/commit', {
+            await apiRequest('/api/coder/create', {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ message: msg, files: [] })
+                body: { path }
             });
-            const data = await res.json();
+            const response = await apiRequest('/api/coder/git/commit', {
+                method: 'POST',
+                body: { message, files: [] }
+            });
+            const data = response.data || {};
+
             if (data.success) {
                 document.getElementById('commitMsg').value = '';
-                loadGitStatus();
+                await loadGitStatus();
             } else {
-                document.getElementById('gitList').innerHTML = "<span style='color:red;'><i class='codicon codicon-error'></i> " + t('commit_error') + "<br>" + data.error + "</span>";
+                listDiv.innerHTML = "<span style='color:red;'><i class='codicon codicon-error'></i> " +
+                    t('commit_error') + "<br>" + escapeHtml(data.error || t('err_commit_fail')) + "</span>";
             }
-        } catch(e) { document.getElementById('gitList').innerHTML = "<i class='codicon codicon-plug'></i> " + t('err_commit_fail'); }
+        } catch (error) {
+            listDiv.textContent = t('err_commit_fail') + ' ' + error.message;
+        }
     }
+
 </script>
 </body>
 </html>

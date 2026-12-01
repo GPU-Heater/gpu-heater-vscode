@@ -2,7 +2,9 @@
   "name": "gpu-heater-vscode",
   "displayName": "GPU-Heater Coder",
   "description": "GPU-Heater Code Assistant & Architect",
-  "version": "1.0.0",
+  "publisher": "GPU-Heater",
+  "version": "1.1.0",
+  "repository": "https://github.com/GPU-Heater/gpu-heater-vscode",
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.134.0"
@@ -29,6 +31,53 @@
           "type": "boolean",
           "default": false,
           "description": "Enable FIM Auto-Complete"
+        },
+        "gpu-heater.language": {
+          "type": "string",
+          "default": "en",
+          "enum": [
+            "ar",
+            "da",
+            "de",
+            "el",
+            "en",
+            "es",
+            "fi",
+            "fr",
+            "he",
+            "hi",
+            "it",
+            "ja",
+            "ko",
+            "ms",
+            "nl",
+            "no",
+            "pl",
+            "pt",
+            "ru",
+            "sv",
+            "sw",
+            "tr",
+            "zh",
+            "vi",
+            "id",
+            "th",
+            "fa",
+            "az",
+            "uz",
+            "kk",
+            "hu",
+            "cs",
+            "uk",
+            "ro",
+            "sr",
+            "sk",
+            "bn",
+            "ur",
+            "zh-TW",
+            "bg"
+          ],
+          "description": "Language used by the GPU-Heater extension panel."
         }
       }
     },
@@ -45,6 +94,7 @@
       "gpu-heater-sidebar": [
         {
           "type": "webview",
+          "icon": "media/icon.png",
           "id": "gpu-heater.chatView",
           "name": "Chat & AI Assistant"
         }
@@ -66,6 +116,10 @@
         },
         {
           "command": "gpu-heater.trainSnippet",
+          "group": "GPU-Heater@5"
+        },
+        {
+          "command": "gpu-heater.tests",
           "group": "GPU-Heater@4"
         }
       ],
@@ -88,6 +142,10 @@
       {
         "command": "gpu-heater.explain",
         "title": "GPU-Heater: Explain Code"
+      },
+      {
+        "command": "gpu-heater.tests",
+        "title": "GPU-Heater: Generate Tests"
       },
       {
         "command": "gpu-heater.trainSnippet",

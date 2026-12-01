@@ -19,8 +19,8 @@
     "coder_mode_tooltip": "وضع المبرمج مفعل افتراضياً.",
     "coder_mode": "وضع المبرمج",
     "kb_rag": "قاعدة المعرفة (RAG)",
-    "unlimited": "غير محدود",
-    "web": "الويب",
+    "unlimited": "رموز غير محدودة",
+    "web": "بحث ويب",
     "think": "تفكير",
     "context": "السياق:",
     "ctx_auto": "تلقائي (الملف + مساحة العمل)",
@@ -62,7 +62,11 @@
     "commit_error": "خطأ في الإيداع:",
     "err_commit_fail": "فشل الإيداع.",
     "auto_complete": "إكمال تلقائي",
-    "fw_placeholder": "اكتب لغة البرمجة أو الإطار (مثال: React، Python)"
+    "fw_placeholder": "اكتب لغة البرمجة أو الإطار (مثال: React، Python)",
+    "archive_search": "البحث في الأرشيف",
+    "use_context": "السياق",
+    "auto_learn": "تعلم",
+    "bypass_enhancing": "تجاوز التحسين"
   },
   "da": {
     "extension_activated": "GPU-Heater Coder-udvidelsen er aktiveret!",
@@ -84,8 +88,8 @@
     "coder_mode_tooltip": "Koder-tilstand er aktiveret som standard.",
     "coder_mode": "Koder-tilstand",
     "kb_rag": "Vidensbase (RAG)",
-    "unlimited": "Ubegrænset",
-    "web": "Web",
+    "unlimited": "Ubegrænset Token",
+    "web": "Websøgning",
     "think": "Tænk",
     "context": "Kontekst:",
     "ctx_auto": "Auto (Fil + Arbejdsområde)",
@@ -127,7 +131,11 @@
     "commit_error": "Commit-fejl:",
     "err_commit_fail": "Kunne ikke committe.",
     "auto_complete": "Autoudfyld",
-    "fw_placeholder": "Indtast sprog eller framework (f.eks. React, Python)"
+    "fw_placeholder": "Indtast sprog eller framework (f.eks. React, Python)",
+    "archive_search": "Arkivsøgning",
+    "use_context": "Kontekst",
+    "auto_learn": "Lær",
+    "bypass_enhancing": "Omgå Forbedring"
   },
   "de": {
     "extension_activated": "GPU-Heater Coder Erweiterung aktiviert!",
@@ -149,8 +157,8 @@
     "coder_mode_tooltip": "Programmierermodus ist standardmäßig aktiviert.",
     "coder_mode": "Programmierermodus",
     "kb_rag": "Wissensdatenbank (RAG)",
-    "unlimited": "Unbegrenzt",
-    "web": "Web",
+    "unlimited": "Unbegrenzte Token",
+    "web": "Websuche",
     "think": "Denken",
     "context": "Kontext:",
     "ctx_auto": "Auto (Datei + Arbeitsbereich)",
@@ -192,7 +200,11 @@
     "commit_error": "Commit-Fehler:",
     "err_commit_fail": "Commit fehlgeschlagen.",
     "auto_complete": "Autovervollständigung",
-    "fw_placeholder": "Sprache oder Framework eingeben (z. B. React, Python)"
+    "fw_placeholder": "Sprache oder Framework eingeben (z. B. React, Python)",
+    "archive_search": "Archiv durchsuchen",
+    "use_context": "Kontext",
+    "auto_learn": "Lernen",
+    "bypass_enhancing": "Optimierung umgehen"
   },
   "el": {
     "extension_activated": "Η επέκταση GPU-Heater Coder ενεργοποιήθηκε!",
@@ -214,8 +226,8 @@
     "coder_mode_tooltip": "Η λειτουργία κώδικα είναι ενεργοποιημένη από προεπιλογή.",
     "coder_mode": "Λειτουργία κώδικα",
     "kb_rag": "Βάση Γνώσεων (RAG)",
-    "unlimited": "Απεριόριστο",
-    "web": "Ιστός",
+    "unlimited": "Απεριόριστα Token",
+    "web": "Αναζήτηση Ιστού",
     "think": "Σκέψη",
     "context": "Πλαίσιο:",
     "ctx_auto": "Αυτόματα (Αρχείο + Χώρος εργασίας)",
@@ -257,7 +269,11 @@
     "commit_error": "Σφάλμα Commit:",
     "err_commit_fail": "Αποτυχία commit.",
     "auto_complete": "Αυτόματη συμπλήρωση",
-    "fw_placeholder": "Πληκτρολογήστε γλώσσα ή πλαίσιο (π.χ. React, Python)"
+    "fw_placeholder": "Πληκτρολογήστε γλώσσα ή πλαίσιο (π.χ. React, Python)",
+    "archive_search": "Αναζήτηση αρχείου",
+    "use_context": "Πλαίσιο",
+    "auto_learn": "Μάθηση",
+    "bypass_enhancing": "Παράκαμψη Βελτίωσης"
   },
   "en": {
     "extension_activated": "GPU-Heater Coder extension activated!",
@@ -278,9 +294,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Coder Mode is enabled by default.",
     "coder_mode": "Coder Mode",
-    "kb_rag": "KB (RAG)",
-    "unlimited": "Unlimited",
-    "web": "Web",
+    "kb_rag": "Knowledge Base (RAG)",
+    "unlimited": "Unlimited Token",
+    "web": "Web Search",
     "think": "Think",
     "context": "Context:",
     "ctx_auto": "Auto (File + Workspace)",
@@ -322,7 +338,11 @@
     "commit_error": "Commit Error:",
     "err_commit_fail": "Failed to commit.",
     "auto_complete": "Auto-Complete",
-    "fw_placeholder": "Type language or framework (e.g. React, Python)"
+    "fw_placeholder": "Type language or framework (e.g. React, Python)",
+    "archive_search": "Archive Search",
+    "use_context": "Context",
+    "auto_learn": "Learn",
+    "bypass_enhancing": "Bypass Enhancing"
   },
   "es": {
     "extension_activated": "¡Extensión GPU-Heater Coder activada!",
@@ -343,9 +363,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "El modo Coder está habilitado por defecto.",
     "coder_mode": "Modo Coder",
-    "kb_rag": "Base de conocimientos (RAG)",
-    "unlimited": "Ilimitado",
-    "web": "Web",
+    "kb_rag": "Base de Conocimientos (RAG)",
+    "unlimited": "Tokens Ilimitados",
+    "web": "Búsqueda Web",
     "think": "Pensar",
     "context": "Contexto:",
     "ctx_auto": "Auto (Archivo + Espacio de trabajo)",
@@ -387,7 +407,11 @@
     "commit_error": "Error de Commit:",
     "err_commit_fail": "Error al hacer commit.",
     "auto_complete": "Autocompletar",
-    "fw_placeholder": "Escribe el lenguaje o framework (ej. React, Python)"
+    "fw_placeholder": "Escribe el lenguaje o framework (ej. React, Python)",
+    "archive_search": "Buscar en el archivo",
+    "use_context": "Contexto",
+    "auto_learn": "Aprender",
+    "bypass_enhancing": "Omitir Mejora"
   },
   "fi": {
     "extension_activated": "GPU-Heater Coder -laajennus aktivoitu!",
@@ -408,9 +432,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Kooderitila on oletuksena käytössä.",
     "coder_mode": "Kooderitila",
-    "kb_rag": "Tietokanta (RAG)",
-    "unlimited": "Rajoittamaton",
-    "web": "Verkko",
+    "kb_rag": "Tietopohja (RAG)",
+    "unlimited": "Rajoittamaton Token",
+    "web": "Verkkohaku",
     "think": "Ajattele",
     "context": "Kontekst:",
     "ctx_auto": "Automaattinen (Tiedosto + Työtila)",
@@ -452,7 +476,11 @@
     "commit_error": "Commit-virhe:",
     "err_commit_fail": "Commit epäonnistui.",
     "auto_complete": "Automaattinen täydennys",
-    "fw_placeholder": "Kirjoita kieli tai kehys (esim. React, Python)"
+    "fw_placeholder": "Kirjoita kieli tai kehys (esim. React, Python)",
+    "archive_search": "Hae arkistosta",
+    "use_context": "Konteksti",
+    "auto_learn": "Opi",
+    "bypass_enhancing": "Ohita Parantaminen"
   },
   "fr": {
     "extension_activated": "L'extension GPU-Heater Coder est activée !",
@@ -473,9 +501,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Le Mode Codeur est activé par défaut.",
     "coder_mode": "Mode Codeur",
-    "kb_rag": "Base de Connaissances",
-    "unlimited": "Illimité",
-    "web": "Web",
+    "kb_rag": "Base de Connaissances (RAG)",
+    "unlimited": "Jetons Illimités",
+    "web": "Recherche Web",
     "think": "Penser",
     "context": "Contexte :",
     "ctx_auto": "Auto (Fichier + Espace de travail)",
@@ -517,7 +545,11 @@
     "commit_error": "Erreur de Commit :",
     "err_commit_fail": "Échec du commit.",
     "auto_complete": "Complétion automatique",
-    "fw_placeholder": "Tapez le langage ou le framework (ex. React, Python)"
+    "fw_placeholder": "Tapez le langage ou le framework (ex. React, Python)",
+    "archive_search": "Rechercher dans les archives",
+    "use_context": "Contexte",
+    "auto_learn": "Apprendre",
+    "bypass_enhancing": "Ignorer l'Amélioration"
   },
   "he": {
     "extension_activated": "תוסף GPU-Heater Coder הופעל!",
@@ -538,9 +570,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "מצב מתכנת מופעל כברירת מחדל.",
     "coder_mode": "מצב מתכנת",
-    "kb_rag": "מאגר ידע (RAG)",
-    "unlimited": "ללא הגבלה",
-    "web": "אינטרנט",
+    "kb_rag": "מאגר מידע (RAG)",
+    "unlimited": "אסימונים (Tokens) ללא הגבלה",
+    "web": "חיפוש ברשת",
     "think": "חשיבה",
     "context": "הקשר:",
     "ctx_auto": "אוטומטי (קובץ + סביבת עבודה)",
@@ -582,7 +614,11 @@
     "commit_error": "שגיאת Commit:",
     "err_commit_fail": "ה-commit נכשל.",
     "auto_complete": "השלמה אוטומטית",
-    "fw_placeholder": "הזן שפה או תשתית (לדוגמה: React, Python)"
+    "fw_placeholder": "הזן שפה או תשתית (לדוגמה: React, Python)",
+    "archive_search": "חיפוש בארכיון",
+    "use_context": "הקשר",
+    "auto_learn": "למד",
+    "bypass_enhancing": "עקוף שיפור"
   },
   "hi": {
     "extension_activated": "GPU-Heater Coder एक्सटेंशन सक्रिय हो गया है!",
@@ -603,9 +639,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "कोडर मोड डिफ़ॉल्ट रूप से सक्षम है।",
     "coder_mode": "कोडर मोड",
-    "kb_rag": "नॉलेज बेस (RAG)",
-    "unlimited": "असीमित",
-    "web": "वेब",
+    "kb_rag": "ज्ञान आधार (RAG)",
+    "unlimited": "असीमित टोकन",
+    "web": "वेब खोज",
     "think": "सोचें",
     "context": "संदर्भ:",
     "ctx_auto": "ऑटो (फ़ाइल + वर्कस्पेस)",
@@ -647,7 +683,11 @@
     "commit_error": "कमिट त्रुटि:",
     "err_commit_fail": "कमिट करने में विफल।",
     "auto_complete": "ऑटो-पूर्ण (Auto-Complete)",
-    "fw_placeholder": "भाषा या फ्रेमवर्क दर्ज करें (उदा. React, Python)"
+    "fw_placeholder": "भाषा या फ्रेमवर्क दर्ज करें (उदा. React, Python)",
+    "archive_search": "आर्काइव में खोजें",
+    "use_context": "संदर्भ",
+    "auto_learn": "सीखें",
+    "bypass_enhancing": "एन्हांसमेंट बायपास करें"
   },
   "it": {
     "extension_activated": "Estensione GPU-Heater Coder attivata!",
@@ -669,8 +709,8 @@
     "coder_mode_tooltip": "La modalità Coder è abilitata per impostazione predefinita.",
     "coder_mode": "Modalità Coder",
     "kb_rag": "Base di Conoscenza (RAG)",
-    "unlimited": "Illimitato",
-    "web": "Web",
+    "unlimited": "Token Illimitati",
+    "web": "Ricerca Web",
     "think": "Pensa",
     "context": "Contesto:",
     "ctx_auto": "Auto (File + Area di lavoro)",
@@ -712,7 +752,11 @@
     "commit_error": "Errore di Commit:",
     "err_commit_fail": "Impossibile eseguire il commit.",
     "auto_complete": "Completamento automatico",
-    "fw_placeholder": "Digita il linguaggio o il framework (es. React, Python)"
+    "fw_placeholder": "Digita il linguaggio o il framework (es. React, Python)",
+    "archive_search": "Cerca nell’archivio",
+    "use_context": "Contesto",
+    "auto_learn": "Impara",
+    "bypass_enhancing": "Ignora Miglioramento"
   },
   "ja": {
     "extension_activated": "GPU-Heater Coder 拡張機能が有効になりました！",
@@ -734,8 +778,8 @@
     "coder_mode_tooltip": "Coderモードはデフォルトで有効です。",
     "coder_mode": "Coderモード",
     "kb_rag": "ナレッジベース (RAG)",
-    "unlimited": "無制限",
-    "web": "Web",
+    "unlimited": "無制限トークン",
+    "web": "ウェブ検索",
     "think": "思考",
     "context": "コンテキスト:",
     "ctx_auto": "自動 (ファイル + ワークスペース)",
@@ -777,7 +821,11 @@
     "commit_error": "コミットエラー:",
     "err_commit_fail": "コミットに失敗しました。",
     "auto_complete": "自動補完",
-    "fw_placeholder": "言語またはフレームワークを入力 (例: React, Python)"
+    "fw_placeholder": "言語またはフレームワークを入力 (例: React, Python)",
+    "archive_search": "アーカイブ検索",
+    "use_context": "コンテキスト",
+    "auto_learn": "学習",
+    "bypass_enhancing": "プロンプト拡張をスキップ"
   },
   "ko": {
     "extension_activated": "GPU-Heater Coder 확장이 활성화되었습니다!",
@@ -799,8 +847,8 @@
     "coder_mode_tooltip": "코더 모드는 기본적으로 활성화되어 있습니다.",
     "coder_mode": "코더 모드",
     "kb_rag": "지식 기반 (RAG)",
-    "unlimited": "무제한",
-    "web": "웹",
+    "unlimited": "무제한 토큰",
+    "web": "웹 검색",
     "think": "생각",
     "context": "컨텍스트:",
     "ctx_auto": "자동 (파일 + 작업 영역)",
@@ -842,7 +890,11 @@
     "commit_error": "커밋 오류:",
     "err_commit_fail": "커밋하지 못했습니다.",
     "auto_complete": "자동 완성",
-    "fw_placeholder": "언어 또는 프레임워크 입력 (예: React, Python)"
+    "fw_placeholder": "언어 또는 프레임워크 입력 (예: React, Python)",
+    "archive_search": "아카이브 검색",
+    "use_context": "컨텍스트",
+    "auto_learn": "학습",
+    "bypass_enhancing": "향상 건너뛰기"
   },
   "ms": {
     "extension_activated": "Sambungan GPU-Heater Coder diaktifkan!",
@@ -864,8 +916,8 @@
     "coder_mode_tooltip": "Mod Pengekod didayakan secara lalai.",
     "coder_mode": "Mod Pengekod",
     "kb_rag": "Pangkalan Pengetahuan (RAG)",
-    "unlimited": "Tidak terhad",
-    "web": "Web",
+    "unlimited": "Token Tanpa Had",
+    "web": "Carian Web",
     "think": "Fikir",
     "context": "Konteks:",
     "ctx_auto": "Auto (Fail + Ruang Kerja)",
@@ -907,7 +959,11 @@
     "commit_error": "Ralat Komit:",
     "err_commit_fail": "Gagal melakukan komit.",
     "auto_complete": "Autolengkap",
-    "fw_placeholder": "Taip bahasa atau rangka kerja (cth: React, Python)"
+    "fw_placeholder": "Taip bahasa atau rangka kerja (cth: React, Python)",
+    "archive_search": "Cari Arkib",
+    "use_context": "Konteks",
+    "auto_learn": "Belajar",
+    "bypass_enhancing": "Langkau Penambahbaikan"
   },
   "nl": {
     "extension_activated": "GPU-Heater Coder-extensie geactiveerd!",
@@ -929,8 +985,8 @@
     "coder_mode_tooltip": "Coder-modus is standaard ingeschakeld.",
     "coder_mode": "Coder-modus",
     "kb_rag": "Kennisbank (RAG)",
-    "unlimited": "Onbeperkt",
-    "web": "Web",
+    "unlimited": "Onbeperkte Tokens",
+    "web": "Web zoeken",
     "think": "Denk",
     "context": "Context:",
     "ctx_auto": "Auto (Bestand + Werkruimte)",
@@ -972,7 +1028,11 @@
     "commit_error": "Commit Fout:",
     "err_commit_fail": "Kan commit niet uitvoeren.",
     "auto_complete": "Automatisch aanvullen",
-    "fw_placeholder": "Typ taal of framework (bijv. React, Python)"
+    "fw_placeholder": "Typ taal of framework (bijv. React, Python)",
+    "archive_search": "Zoeken in archief",
+    "use_context": "Contextuele informatie",
+    "auto_learn": "Leren",
+    "bypass_enhancing": "Verbetering overslaan"
   },
   "no": {
     "extension_activated": "GPU-Heater Coder-utvidelsen er aktivert!",
@@ -994,8 +1054,8 @@
     "coder_mode_tooltip": "Koder-modus er aktivert som standard.",
     "coder_mode": "Koder-modus",
     "kb_rag": "Kunnskapsbase (RAG)",
-    "unlimited": "Ubegrenset",
-    "web": "Nett",
+    "unlimited": "Ubegrenset Token",
+    "web": "Nettsøk",
     "think": "Tenk",
     "context": "Kontekst:",
     "ctx_auto": "Auto (Fil + Arbeidsområde)",
@@ -1037,7 +1097,11 @@
     "commit_error": "Commit Feil:",
     "err_commit_fail": "Kunne ikke utføre commit.",
     "auto_complete": "Autofullfør",
-    "fw_placeholder": "Skriv inn språk eller rammeverk (f.eks. React, Python)"
+    "fw_placeholder": "Skriv inn språk eller rammeverk (f.eks. React, Python)",
+    "archive_search": "Søk i arkivet",
+    "use_context": "Kontekst",
+    "auto_learn": "Lær",
+    "bypass_enhancing": "Omgå Forbedring"
   },
   "pl": {
     "extension_activated": "Rozszerzenie GPU-Heater Coder aktywowane!",
@@ -1059,8 +1123,8 @@
     "coder_mode_tooltip": "Tryb kodera jest domyślnie włączony.",
     "coder_mode": "Tryb Kodera",
     "kb_rag": "Baza Wiedzy (RAG)",
-    "unlimited": "Bez limitu",
-    "web": "Sieć",
+    "unlimited": "Nielimitowane Tokeny",
+    "web": "Wyszukiwanie w Sieci",
     "think": "Myśl",
     "context": "Kontekst:",
     "ctx_auto": "Auto (Plik + Przestrzeń Robocza)",
@@ -1102,7 +1166,11 @@
     "commit_error": "Błąd Commita:",
     "err_commit_fail": "Nie udało się wykonać commita.",
     "auto_complete": "Autouzupełnianie",
-    "fw_placeholder": "Wpisz język lub framework (np. React, Python)"
+    "fw_placeholder": "Wpisz język lub framework (np. React, Python)",
+    "archive_search": "Szukaj w archiwum",
+    "use_context": "Kontekst",
+    "auto_learn": "Ucz się",
+    "bypass_enhancing": "Pomiń Ulepszanie"
   },
   "pt": {
     "extension_activated": "Extensão GPU-Heater Coder ativada!",
@@ -1123,9 +1191,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "O Modo Programador está ativado por padrão.",
     "coder_mode": "Modo Programador",
-    "kb_rag": "Base de Conhecimento",
-    "unlimited": "Ilimitado",
-    "web": "Web",
+    "kb_rag": "Base de Conhecimento (RAG)",
+    "unlimited": "Tokens Ilimitados",
+    "web": "Pesquisa Web",
     "think": "Pensar",
     "context": "Contexto:",
     "ctx_auto": "Auto (Arquivo + Workspace)",
@@ -1167,7 +1235,11 @@
     "commit_error": "Erro de Commit:",
     "err_commit_fail": "Falha ao fazer commit.",
     "auto_complete": "Autocompletar",
-    "fw_placeholder": "Digite a linguagem ou framework (ex: React, Python)"
+    "fw_placeholder": "Digite a linguagem ou framework (ex: React, Python)",
+    "archive_search": "Pesquisar no arquivo",
+    "use_context": "Contexto",
+    "auto_learn": "Aprender",
+    "bypass_enhancing": "Ignorar Aprimoramento"
   },
   "ru": {
     "extension_activated": "Расширение GPU-Heater Coder активировано!",
@@ -1189,8 +1261,8 @@
     "coder_mode_tooltip": "Режим кодера включен по умолчанию.",
     "coder_mode": "Режим кодера",
     "kb_rag": "База знаний (RAG)",
-    "unlimited": "Безлимит",
-    "web": "Веб",
+    "unlimited": "Безлимитные токены",
+    "web": "Поиск в сети",
     "think": "Думать",
     "context": "Контекст:",
     "ctx_auto": "Авто (Файл + Рабочая область)",
@@ -1232,7 +1304,11 @@
     "commit_error": "Ошибка коммита:",
     "err_commit_fail": "Не удалось выполнить коммит.",
     "auto_complete": "Автодополнение",
-    "fw_placeholder": "Введите язык или фреймворк (напр., React, Python)"
+    "fw_placeholder": "Введите язык или фреймворк (напр., React, Python)",
+    "archive_search": "Поиск в архиве",
+    "use_context": "Контекст",
+    "auto_learn": "Обучение",
+    "bypass_enhancing": "Пропустить улучшение"
   },
   "sv": {
     "extension_activated": "GPU-Heater Coder-tillägget är aktiverat!",
@@ -1254,8 +1330,8 @@
     "coder_mode_tooltip": "Kodar-läge är aktiverat som standard.",
     "coder_mode": "Kodar-läge",
     "kb_rag": "Kunskapsbas (RAG)",
-    "unlimited": "Obegränsat",
-    "web": "Webb",
+    "unlimited": "Obegränsade Tokens",
+    "web": "Webbsökning",
     "think": "Tänk",
     "context": "Kontext:",
     "ctx_auto": "Auto (Fil + Arbetsyta)",
@@ -1297,7 +1373,11 @@
     "commit_error": "Commit Fel:",
     "err_commit_fail": "Misslyckades att genomföra commit.",
     "auto_complete": "Autokomplettering",
-    "fw_placeholder": "Skriv in språk eller ramverk (t.ex. React, Python)"
+    "fw_placeholder": "Skriv in språk eller ramverk (t.ex. React, Python)",
+    "archive_search": "Sök i arkivet",
+    "use_context": "Kontext",
+    "auto_learn": "Lär",
+    "bypass_enhancing": "Kringgå Förbättring"
   },
   "sw": {
     "extension_activated": "Kiendelezi cha GPU-Heater Coder kimeamilishwa!",
@@ -1318,9 +1398,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Hali ya Kisimbo imewezeshwa kwa chaguomsingi.",
     "coder_mode": "Hali ya Kisimbo",
-    "kb_rag": "Kanzidata (RAG)",
-    "unlimited": "Bila kikomo",
-    "web": "Wavuti",
+    "kb_rag": "Msingi wa Maarifa (RAG)",
+    "unlimited": "Tokeni Zisizo na Kikomo",
+    "web": "Utafutaji Wavuti",
     "think": "Fikiri",
     "context": "Muktadha:",
     "ctx_auto": "Otomatiki (Faili + Nafasi ya Kazi)",
@@ -1362,7 +1442,11 @@
     "commit_error": "Hitilafu ya Commit:",
     "err_commit_fail": "Imeshindwa kufanya commit.",
     "auto_complete": "Kamilisha Kiotomatiki",
-    "fw_placeholder": "Andika lugha au mfumo (k.m. React, Python)"
+    "fw_placeholder": "Andika lugha au mfumo (k.m. React, Python)",
+    "archive_search": "Tafuta kwenye Kumbukumbu",
+    "use_context": "Muktadha",
+    "auto_learn": "Jifunze",
+    "bypass_enhancing": "Ruka Uboreshaji"
   },
   "tr": {
     "extension_activated": "GPU-Heater Coder eklentisi etkinleştirildi!",
@@ -1384,8 +1468,8 @@
     "coder_mode_tooltip": "Yazılımcı Modu varsayılan olarak etkindir.",
     "coder_mode": "Yazılımcı Modu",
     "kb_rag": "Bilgi Bankası (RAG)",
-    "unlimited": "Sınırsız",
-    "web": "Web",
+    "unlimited": "Sınırsız Token",
+    "web": "Web Arama",
     "think": "Düşün",
     "context": "Bağlam:",
     "ctx_auto": "Otomatik (Dosya + Çalışma Alanı)",
@@ -1427,7 +1511,11 @@
     "commit_error": "Commit Hatası:",
     "err_commit_fail": "Commit başarısız oldu.",
     "auto_complete": "Oto. Tamamlama",
-    "fw_placeholder": "Dil veya framework yazın (örn: React, Python)"
+    "fw_placeholder": "Dil veya framework yazın (örn: React, Python)",
+    "archive_search": "Arşivde Ara",
+    "use_context": "Bağlam",
+    "auto_learn": "Öğren",
+    "bypass_enhancing": "Geliştirmeyi Atla"
   },
   "zh": {
     "extension_activated": "GPU-Heater Coder 扩展已激活！",
@@ -1449,8 +1537,8 @@
     "coder_mode_tooltip": "默认启用编码器模式。",
     "coder_mode": "编码器模式",
     "kb_rag": "知识库 (RAG)",
-    "unlimited": "无限制",
-    "web": "网络",
+    "unlimited": "无限制 Token",
+    "web": "网络搜索",
     "think": "思考",
     "context": "上下文：",
     "ctx_auto": "自动 (文件 + 工作区)",
@@ -1492,7 +1580,11 @@
     "commit_error": "提交错误：",
     "err_commit_fail": "提交失败。",
     "auto_complete": "自动补全",
-    "fw_placeholder": "输入语言或框架（例如：React、Python）"
+    "fw_placeholder": "输入语言或框架（例如：React、Python）",
+    "archive_search": "搜索档案",
+    "use_context": "上下文",
+    "auto_learn": "学习",
+    "bypass_enhancing": "跳过提示词优化"
   },
   "vi": {
     "extension_activated": "Tiện ích mở rộng GPU-Heater Coder đã được kích hoạt!",
@@ -1513,9 +1605,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Chế độ Coder được bật theo mặc định.",
     "coder_mode": "Chế độ Coder",
-    "kb_rag": "Cơ sở kiến thức (RAG)",
-    "unlimited": "Không giới hạn",
-    "web": "Web",
+    "kb_rag": "Cơ sở Kiến thức (RAG)",
+    "unlimited": "Mã thông báo Không giới hạn",
+    "web": "Tìm kiếm Web",
     "think": "Suy nghĩ",
     "context": "Ngữ cảnh:",
     "ctx_auto": "Tự động (Tệp + Không gian làm việc)",
@@ -1557,7 +1649,11 @@
     "commit_error": "Lỗi Commit:",
     "err_commit_fail": "Commit thất bại.",
     "auto_complete": "Tự động hoàn thành",
-    "fw_placeholder": "Nhập ngôn ngữ hoặc framework (vd: React, Python)"
+    "fw_placeholder": "Nhập ngôn ngữ hoặc framework (vd: React, Python)",
+    "archive_search": "Tìm kiếm trong kho lưu trữ",
+    "use_context": "Ngữ cảnh",
+    "auto_learn": "Học hỏi",
+    "bypass_enhancing": "Bỏ qua Nâng cao"
   },
   "id": {
     "extension_activated": "Ekstensi GPU-Heater Coder diaktifkan!",
@@ -1579,8 +1675,8 @@
     "coder_mode_tooltip": "Mode Pemrogram diaktifkan secara default.",
     "coder_mode": "Mode Pemrogram",
     "kb_rag": "Basis Pengetahuan (RAG)",
-    "unlimited": "Tanpa Batas",
-    "web": "Web",
+    "unlimited": "Token Tanpa Batas",
+    "web": "Pencarian Web",
     "think": "Berpikir",
     "context": "Konteks:",
     "ctx_auto": "Otomatis (File + Ruang Kerja)",
@@ -1622,7 +1718,11 @@
     "commit_error": "Kesalahan Commit:",
     "err_commit_fail": "Gagal melakukan commit.",
     "auto_complete": "Lengkapi Otomatis",
-    "fw_placeholder": "Ketik bahasa atau kerangka kerja (cth: React, Python)"
+    "fw_placeholder": "Ketik bahasa atau kerangka kerja (cth: React, Python)",
+    "archive_search": "Cari Arsip",
+    "use_context": "Konteks",
+    "auto_learn": "Belajar",
+    "bypass_enhancing": "Lewati Peningkatan"
   },
   "th": {
     "extension_activated": "เปิดใช้งานส่วนขยาย GPU-Heater Coder แล้ว!",
@@ -1644,8 +1744,8 @@
     "coder_mode_tooltip": "โหมดโปรแกรมเมอร์เปิดใช้งานเป็นค่าเริ่มต้น",
     "coder_mode": "โหมดโปรแกรมเมอร์",
     "kb_rag": "ฐานความรู้ (RAG)",
-    "unlimited": "ไม่จำกัด",
-    "web": "เว็บ",
+    "unlimited": "โทเค็นไม่จำกัด",
+    "web": "ค้นหาเว็บ",
     "think": "คิด",
     "context": "บริบท:",
     "ctx_auto": "อัตโนมัติ (ไฟล์ + พื้นที่ทำงาน)",
@@ -1687,7 +1787,11 @@
     "commit_error": "ข้อผิดพลาดของคอมมิต:",
     "err_commit_fail": "คอมมิตไม่สำเร็จ",
     "auto_complete": "เติมเต็มอัตโนมัติ",
-    "fw_placeholder": "พิมพ์ภาษาหรือเฟรมเวิร์ก (เช่น React, Python)"
+    "fw_placeholder": "พิมพ์ภาษาหรือเฟรมเวิร์ก (เช่น React, Python)",
+    "archive_search": "ค้นหาในคลังเอกสาร",
+    "use_context": "บริบท",
+    "auto_learn": "เรียนรู้",
+    "bypass_enhancing": "ข้ามการปรับปรุงพรอมต์"
   },
   "fa": {
     "extension_activated": "افزونه GPU-Heater Coder فعال شد!",
@@ -1709,8 +1813,8 @@
     "coder_mode_tooltip": "حالت برنامه‌نویس به طور پیش‌فرض فعال است.",
     "coder_mode": "حالت برنامه‌نویس",
     "kb_rag": "پایگاه دانش (RAG)",
-    "unlimited": "نامحدود",
-    "web": "وب",
+    "unlimited": "توکن‌های نامحدود",
+    "web": "جستجوی وب",
     "think": "تفکر",
     "context": "زمینه:",
     "ctx_auto": "خودکار (فایل + فضای کاری)",
@@ -1752,7 +1856,11 @@
     "commit_error": "خطای کامیت:",
     "err_commit_fail": "کامیت ناموفق بود.",
     "auto_complete": "تکمیل خودکار",
-    "fw_placeholder": "زبان یا فریم‌ورک را وارد کنید (مانند: React، Python)"
+    "fw_placeholder": "زبان یا فریم‌ورک را وارد کنید (مانند: React، Python)",
+    "archive_search": "جستجو در بایگانی",
+    "use_context": "زمینه",
+    "auto_learn": "یادگیری",
+    "bypass_enhancing": "رد کردن بهبود پرامپت"
   },
   "az": {
     "extension_activated": "GPU-Heater Coder əlavəsi aktivləşdirildi!",
@@ -1774,8 +1882,8 @@
     "coder_mode_tooltip": "Proqramçı rejimi standart olaraq aktivdir.",
     "coder_mode": "Proqramçı Rejimi",
     "kb_rag": "Bilik Bazası (RAG)",
-    "unlimited": "Limitsiz",
-    "web": "Veb",
+    "unlimited": "Limitsiz Token",
+    "web": "Veb Axtarışı",
     "think": "Düşün",
     "context": "Kontekst:",
     "ctx_auto": "Avtomatik (Fayl + İş sahəsi)",
@@ -1817,7 +1925,11 @@
     "commit_error": "Commit Xətası:",
     "err_commit_fail": "Commit uğursuz oldu.",
     "auto_complete": "Avtotamamlama",
-    "fw_placeholder": "Dil və ya freymvork yazın (məs: React, Python)"
+    "fw_placeholder": "Dil və ya freymvork yazın (məs: React, Python)",
+    "archive_search": "Arxivdə axtarış",
+    "use_context": "Kontekst",
+    "auto_learn": "Öyrən",
+    "bypass_enhancing": "Təkmilləşdirməni Keç"
   },
   "uz": {
     "extension_activated": "GPU-Heater Coder kengaytmasi faollashtirildi!",
@@ -1839,8 +1951,8 @@
     "coder_mode_tooltip": "Dasturchi rejimi sukut bo'yicha yoqilgan.",
     "coder_mode": "Dasturchi Rejimi",
     "kb_rag": "Bilimlar Bazasi (RAG)",
-    "unlimited": "Cheksiz",
-    "web": "Veb",
+    "unlimited": "Cheksiz Tokenlar",
+    "web": "Veb Qidiruv",
     "think": "O'ylash",
     "context": "Kontekst:",
     "ctx_auto": "Avtomatik (Fayl + Ish maydoni)",
@@ -1882,7 +1994,11 @@
     "commit_error": "Commit Xatosi:",
     "err_commit_fail": "Commit qilish muvaffaqiyatsiz tugadi.",
     "auto_complete": "Avtoto'ldirish",
-    "fw_placeholder": "Til yoki freymvorkni kiriting (masalan: React, Python)"
+    "fw_placeholder": "Til yoki freymvorkni kiriting (masalan: React, Python)",
+    "archive_search": "Arxivdan qidirish",
+    "use_context": "Kontekst",
+    "auto_learn": "O'rganish",
+    "bypass_enhancing": "Yaxshilashni O'tkazib Yuborish"
   },
   "kk": {
     "extension_activated": "GPU-Heater Coder кеңейтімі іске қосылды!",
@@ -1903,9 +2019,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Бағдарламашы режимі әдепкі бойынша қосулы.",
     "coder_mode": "Бағдарламашы Режимі",
-    "kb_rag": "Білім Қоры (RAG)",
-    "unlimited": "Шексіз",
-    "web": "Веб",
+    "kb_rag": "Білім қоры (RAG)",
+    "unlimited": "Шексіз токендер",
+    "web": "Ғаламтордан іздеу",
     "think": "Ойлану",
     "context": "Мәнмәтін:",
     "ctx_auto": "Авто (Файл + Жұмыс кеңістігі)",
@@ -1947,7 +2063,11 @@
     "commit_error": "Commit Қатесі:",
     "err_commit_fail": "Commit жасау сәтсіз аяқталды.",
     "auto_complete": "Автотолтыру",
-    "fw_placeholder": "Тілді немесе фреймворкті енгізіңіз (мысалы: React, Python)"
+    "fw_placeholder": "Тілді немесе фреймворкті енгізіңіз (мысалы: React, Python)",
+    "archive_search": "Мұрағаттан іздеу",
+    "use_context": "Мәнмәтін",
+    "auto_learn": "Үйрену",
+    "bypass_enhancing": "Жақсартуды өткізіп жіберу"
   },
   "hu": {
     "extension_activated": "GPU-Heater Coder bővítmény aktiválva!",
@@ -1969,8 +2089,8 @@
     "coder_mode_tooltip": "A Fejlesztői mód alapértelmezés szerint engedélyezve van.",
     "coder_mode": "Fejlesztői mód",
     "kb_rag": "Tudásbázis (RAG)",
-    "unlimited": "Korlátlan",
-    "web": "Web",
+    "unlimited": "Korlátlan Token",
+    "web": "Webkeresés",
     "think": "Gondolkodás",
     "context": "Kontekstus:",
     "ctx_auto": "Auto (Fájl + Munkaterület)",
@@ -2012,7 +2132,11 @@
     "commit_error": "Commit hiba:",
     "err_commit_fail": "A commit sikertelen.",
     "auto_complete": "Automatikus kiegészítés",
-    "fw_placeholder": "Írja be a nyelvet vagy a keretrendszert (pl. React, Python)"
+    "fw_placeholder": "Írja be a nyelvet vagy a keretrendszert (pl. React, Python)",
+    "archive_search": "Keresés az archívumban",
+    "use_context": "Kontextus",
+    "auto_learn": "Tanulás",
+    "bypass_enhancing": "Kiemelés/Javítás kihagyása"
   },
   "cs": {
     "extension_activated": "Rozšíření GPU-Heater Coder aktivováno!",
@@ -2034,8 +2158,8 @@
     "coder_mode_tooltip": "Vývojářský režim je ve výchozím nastavení povolen.",
     "coder_mode": "Vývojářský režim",
     "kb_rag": "Znalostní báze (RAG)",
-    "unlimited": "Neomezeně",
-    "web": "Web",
+    "unlimited": "Neomezené tokeny",
+    "web": "Hledání na webu",
     "think": "Přemýšlet",
     "context": "Kontext:",
     "ctx_auto": "Auto (Soubor + Pracovní prostor)",
@@ -2077,7 +2201,11 @@
     "commit_error": "Chyba commitu:",
     "err_commit_fail": "Commit selhal.",
     "auto_complete": "Automatické dokončování",
-    "fw_placeholder": "Zadejte jazyk nebo framework (např. React, Python)"
+    "fw_placeholder": "Zadejte jazyk nebo framework (např. React, Python)",
+    "archive_search": "Hledat v archivu",
+    "use_context": "Kontext",
+    "auto_learn": "Učit se",
+    "bypass_enhancing": "Vynechat Vylepšování"
   },
   "uk": {
     "extension_activated": "Розширення GPU-Heater Coder активовано!",
@@ -2099,8 +2227,8 @@
     "coder_mode_tooltip": "Режим програміста ввімкнено за замовчуванням.",
     "coder_mode": "Режим програміста",
     "kb_rag": "База знань (RAG)",
-    "unlimited": "Безліміт",
-    "web": "Веб",
+    "unlimited": "Безлімітні токени",
+    "web": "Веб-пошук",
     "think": "Думати",
     "context": "Контекст:",
     "ctx_auto": "Авто (Файл + Робоча область)",
@@ -2142,7 +2270,11 @@
     "commit_error": "Помилка коміту:",
     "err_commit_fail": "Не вдалося виконати коміт.",
     "auto_complete": "Автодоповнення",
-    "fw_placeholder": "Введіть мову або фреймворк (напр., React, Python)"
+    "fw_placeholder": "Введіть мову або фреймворк (напр., React, Python)",
+    "archive_search": "Пошук в архіві",
+    "use_context": "Контекст",
+    "auto_learn": "Вчитися",
+    "bypass_enhancing": "Пропустити покращення"
   },
   "ro": {
     "extension_activated": "Extensia GPU-Heater Coder a fost activată!",
@@ -2163,9 +2295,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Modul Programator este activat implicit.",
     "coder_mode": "Mod Programator",
-    "kb_rag": "Bază de cunoștințe (RAG)",
-    "unlimited": "Nelimitate",
-    "web": "Web",
+    "kb_rag": "Bază de Cunoștințe (RAG)",
+    "unlimited": "Jetoane Nelimitate",
+    "web": "Căutare Web",
     "think": "Gândește",
     "context": "Context:",
     "ctx_auto": "Auto (Fișier + Spațiu de lucru)",
@@ -2207,7 +2339,11 @@
     "commit_error": "Eroare de Commit:",
     "err_commit_fail": "Commitul a eșuat.",
     "auto_complete": "Autocompletare",
-    "fw_placeholder": "Introduceți limbajul sau framework-ul (ex. React, Python)"
+    "fw_placeholder": "Introduceți limbajul sau framework-ul (ex. React, Python)",
+    "archive_search": "Caută în arhivă",
+    "use_context": "Context informațional",
+    "auto_learn": "Învățare",
+    "bypass_enhancing": "Omitere Îmbunătățire"
   },
   "sr": {
     "extension_activated": "GPU-Heater Coder ekstenzija je aktivirana!",
@@ -2228,9 +2364,9 @@
     "tab_git": "Git",
     "coder_mode_tooltip": "Režim za programere je podrazumevano omogućen.",
     "coder_mode": "Režim za programere",
-    "kb_rag": "Baza Znanja (RAG)",
-    "unlimited": "Neograničeno",
-    "web": "Veb",
+    "kb_rag": "База Знања (RAG)",
+    "unlimited": "Неограничени Токени",
+    "web": "Веб Претрага",
     "think": "Razmisli",
     "context": "Kontekst:",
     "ctx_auto": "Auto (Datoteka + Radni prostor)",
@@ -2272,7 +2408,11 @@
     "commit_error": "Greška komita:",
     "err_commit_fail": "Komitovanje nije uspelo.",
     "auto_complete": "Automatsko dovršavanje",
-    "fw_placeholder": "Unesite jezik ili okvir (npr. React, Python)"
+    "fw_placeholder": "Unesite jezik ili okvir (npr. React, Python)",
+    "archive_search": "Pretraga arhive",
+    "use_context": "Контекст",
+    "auto_learn": "Учи",
+    "bypass_enhancing": "Заобиђи Побољшање"
   },
   "sk": {
     "extension_activated": "Rozšírenie GPU-Heater Coder je aktivované!",
@@ -2294,8 +2434,8 @@
     "coder_mode_tooltip": "Vývojársky režim je predvolene povolený.",
     "coder_mode": "Vývojársky režim",
     "kb_rag": "Znalostná báza (RAG)",
-    "unlimited": "Neobmedzene",
-    "web": "Web",
+    "unlimited": "Neobmedzené tokeny",
+    "web": "Hľadanie na webe",
     "think": "Premýšľať",
     "context": "Kontext:",
     "ctx_auto": "Auto (Súbor + Pracovný priestor)",
@@ -2337,7 +2477,11 @@
     "commit_error": "Chyba commitu:",
     "err_commit_fail": "Commit zlyhal.",
     "auto_complete": "Automatické dopĺňanie",
-    "fw_placeholder": "Zadajte jazyk alebo framework (napr. React, Python)"
+    "fw_placeholder": "Zadajte jazyk alebo framework (napr. React, Python)",
+    "archive_search": "Hľadať v archíve",
+    "use_context": "Kontext",
+    "auto_learn": "Učiť sa",
+    "bypass_enhancing": "Vynechať Vylepšenie"
   },
   "bn": {
     "extension_activated": "GPU-Heater Coder এক্সটেনশন সক্রিয় করা হয়েছে!",
@@ -2359,8 +2503,8 @@
     "coder_mode_tooltip": "কোডার মোড ডিফল্টরূপে সক্রিয় করা আছে।",
     "coder_mode": "কোডার মোড",
     "kb_rag": "নলেজ বেস (RAG)",
-    "unlimited": "আনলিমিটেড",
-    "web": "ওয়েব",
+    "unlimited": "আনলিমিটেড টোকেন",
+    "web": "ওয়েব সার্চ",
     "think": "ভাবুন",
     "context": "প্রসঙ্গ (Context):",
     "ctx_auto": "স্বয়ংক্রিয় (ফাইল + ওয়ার্কস্পেস)",
@@ -2402,7 +2546,11 @@
     "commit_error": "কমিট ত্রুটি:",
     "err_commit_fail": "কমিট করতে ব্যর্থ।",
     "auto_complete": "স্বয়ংক্রিয়-সম্পূর্ণ",
-    "fw_placeholder": "ভাষা বা ফ্রেমওয়ার্ক টাইপ করুন (উদাঃ React, Python)"
+    "fw_placeholder": "ভাষা বা ফ্রেমওয়ার্ক টাইপ করুন (উদাঃ React, Python)",
+    "archive_search": "আর্কাইভে অনুসন্ধান",
+    "use_context": "প্রসঙ্গ",
+    "auto_learn": "শিখুন",
+    "bypass_enhancing": "উন্নতিকরণ বাইপাস করুন"
   },
   "ur": {
     "extension_activated": "GPU-Heater Coder ایکسٹینشن فعال ہو گئی!",
@@ -2424,8 +2572,8 @@
     "coder_mode_tooltip": "کوڈر موڈ ڈیفالٹ طور پر فعال ہے۔",
     "coder_mode": "کوڈر موڈ",
     "kb_rag": "نالج بیس (RAG)",
-    "unlimited": "لامحدود",
-    "web": "ویب",
+    "unlimited": "لامحدود ٹوکن",
+    "web": "ویب تلاش",
     "think": "سوچیں",
     "context": "سیاق و سباق:",
     "ctx_auto": "خودکار (فائل + ورک اسپیس)",
@@ -2467,7 +2615,11 @@
     "commit_error": "کمٹ کی خرابی:",
     "err_commit_fail": "کمٹ کرنے میں ناکام۔",
     "auto_complete": "خودکار تکمیل",
-    "fw_placeholder": "زبان یا فریم ورک ٹائپ کریں (جیسے React، Python)"
+    "fw_placeholder": "زبان یا فریم ورک ٹائپ کریں (جیسے React، Python)",
+    "archive_search": "آرکائیو میں تلاش کریں",
+    "use_context": "سیاق و سباق",
+    "auto_learn": "سیکھیں",
+    "bypass_enhancing": "بہتری کو نظر انداز کریں"
   },
   "zh-TW": {
     "extension_activated": "GPU-Heater Coder 擴充套件已啟用！",
@@ -2489,8 +2641,8 @@
     "coder_mode_tooltip": "程式碼模式預設為啟用。",
     "coder_mode": "程式碼模式",
     "kb_rag": "知識庫 (RAG)",
-    "unlimited": "無限制",
-    "web": "網路",
+    "unlimited": "無限 Token",
+    "web": "網路搜尋",
     "think": "思考",
     "context": "上下文：",
     "ctx_auto": "自動 (檔案 + 工作區)",
@@ -2532,7 +2684,11 @@
     "commit_error": "Commit 錯誤：",
     "err_commit_fail": "提交 (Commit) 失敗。",
     "auto_complete": "自動完成",
-    "fw_placeholder": "輸入語言或框架 (例如 React, Python)"
+    "fw_placeholder": "輸入語言或框架 (例如 React, Python)",
+    "archive_search": "搜尋封存檔",
+    "use_context": "上下文",
+    "auto_learn": "學習",
+    "bypass_enhancing": "略過提示詞最佳化"
   },
   "bg": {
     "extension_activated": "Разширението GPU-Heater Coder е активирано!",
@@ -2554,8 +2710,8 @@
     "coder_mode_tooltip": "Режимът за програмисти е включен по подразбиране.",
     "coder_mode": "Режим за програмисти",
     "kb_rag": "База от знания (RAG)",
-    "unlimited": "Неограничен",
-    "web": "Уеб",
+    "unlimited": "Неограничени токени",
+    "web": "Търсене в мрежата",
     "think": "Мислене",
     "context": "Контекст:",
     "ctx_auto": "Автоматично (Файл + Работно пространство)",
@@ -2597,6 +2753,10 @@
     "commit_error": "Грешка при commit:",
     "err_commit_fail": "Неуспешен commit.",
     "auto_complete": "Автоматично дописване",
-    "fw_placeholder": "Въведете език или рамка (напр. React, Python)"
+    "fw_placeholder": "Въведете език или рамка (напр. React, Python)",
+    "archive_search": "Търсене в архива",
+    "use_context": "Контекст",
+    "auto_learn": "Обучение",
+    "bypass_enhancing": "Заобикаляне на подобряването"
   }
 }
